@@ -6,7 +6,7 @@ Advent of Code 2026 has 12 puzzles, released December 1–12. New puzzles unlock
 
 ## Requirements
 
-- Python 3.12
+- Python 3.14
 - `pip`
 - A browser account at [adventofcode.com](https://adventofcode.com) for downloading inputs and submitting answers
 - VS Code is optional
@@ -32,7 +32,7 @@ The session value is never printed by the tools. `.env` and `cookies.txt` are ig
 From the repository root:
 
 ```sh
-python3.12 -m venv .venv
+python3.14 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
 cp .env.example .env
 . .venv/bin/activate
@@ -42,7 +42,7 @@ Add your real session value to `.env`. If your platform uses a different virtual
 
 ## Setup with the devcontainer
 
-Open this folder in VS Code and choose **Reopen in Container**. The container uses `mcr.microsoft.com/devcontainers/python:1-3.12-bookworm` and installs both requirements files on creation. Create `.env` locally inside the workspace and provide the session value there; it is ignored by Git and must never be committed. The devcontainer does not create or copy credentials.
+Open this folder in VS Code and choose **Reopen in Container**. The container uses `mcr.microsoft.com/devcontainers/python:2-3.14-bookworm` and installs both requirements files on creation. Create `.env` locally inside the workspace and provide the session value there; it is ignored by Git and must never be committed. The devcontainer does not create or copy credentials.
 
 ## Commands
 
@@ -109,7 +109,7 @@ dayNN/                  Created on demand; personal input is ignored by Git
 legacy/day_setup.py     Backward-compatible setup wrapper
 tests/                  Network-free pytest suite
 .vscode/                Tasks, debugger, settings, extensions, shortcuts
-.devcontainer/          Python 3.12 development container
+.devcontainer/          Python 3.14 development container
 ```
 
 No future `dayNN/` folders are pre-created. `input_test.txt` and solution files may be committed; personal `input.txt` files are ignored.
