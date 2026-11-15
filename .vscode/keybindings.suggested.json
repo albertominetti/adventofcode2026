@@ -1,0 +1,22 @@
+[
+  {
+    "key": "ctrl+alt+d",
+    "command": "workbench.action.tasks.runTask",
+    "args": "AoC: download today"
+  },
+  {
+    "key": "ctrl+alt+1",
+    "command": "workbench.action.tasks.runTask",
+    "args": "AoC: run part 1"
+  },
+  {
+    "key": "ctrl+alt+2",
+    "command": "workbench.action.tasks.runTask",
+    "args": "AoC: run part 2"
+  },
+  {
+    "key": "ctrl+alt+s",
+    "command": "workbench.action.tasks.runTask",
+    "args": "AoC: submit answer"
+  }
+]

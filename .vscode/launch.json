@@ -1,0 +1,32 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug current solution file",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${file}",
+      "cwd": "${fileDirname}",
+      "console": "integratedTerminal",
+      "env": { "AOC_INPUT": "input.txt" }
+    },
+    {
+      "name": "Debug today part 1",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aoclib.debug_today",
+      "args": ["1"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Debug today part 2",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "aoclib.debug_today",
+      "args": ["2"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal"
+    }
+  ]
+}
