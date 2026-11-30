@@ -97,7 +97,9 @@ Suggested shortcuts are in `.vscode/keybindings.suggested.json`:
 - `Ctrl+Alt+2`: run part 2 (prompts for day)
 - `Ctrl+Alt+S`: submit an answer
 
-Project keybindings cannot be applied automatically by VS Code. To use them, open **Preferences: Open Keyboard Shortcuts (JSON)**, copy the entries from `.vscode/keybindings.suggested.json` into your user `keybindings.json`, and save. Run shortcuts prompt for day/part; the submit shortcut also prompts for an answer.
+VS Code does not load keybindings directly from `.vscode/`, and `tasks.json` cannot define custom keyboard shortcuts. The default build task, **AoC: download today**, can be run with **Ctrl+Shift+B**. Run the other project tasks from **Terminal: Run Task**.
+
+The suggested `Ctrl+Alt` shortcuts are in `.vscode/keybindings.suggested.json`. To use them, copy those entries into your user `keybindings.json` or a dedicated profile's `keybindings.json`; they apply whenever that user keybindings file or profile is active, not only in this workspace. If your VS Code does not offer workspace/profile association, switch to the dedicated profile manually when working on this project. Project-only custom shortcuts otherwise require a VS Code extension that activates for this workspace.
 
 ## Project layout
 
