@@ -23,9 +23,8 @@ Keep this value secret. The lookup order is:
 
 1. `AOC_SESSION` environment variable
 2. `AOC_SESSION` in `.env`
-3. Legacy `cookies.txt`, matching `session=([a-f0-9]+)`
 
-The session value is never printed by the tools. `.env` and `cookies.txt` are ignored by Git. Start from `.env.example` with `cp .env.example .env`, then edit `.env` locally. Do not commit credentials.
+The session value is never printed by the tools. `.env` is ignored by Git. Start from `.env.example` with `cp .env.example .env`, then edit `.env` locally. Do not commit credentials.
 
 ## Setup with a local virtual environment
 
@@ -63,14 +62,6 @@ uv run python aoc.py submit 3 1 12345
 - `run DAY PART` runs `dayNN/mainNNpN.py` with the day folder as its working directory. `--test` sets `AOC_INPUT=input_test.txt`; otherwise it is `input.txt`. Output is streamed and elapsed wall-clock time is printed. Running a solution never submits an answer.
 - `submit DAY PART ANSWER` explicitly submits exactly the provided answer. It reports the response category and exits with status 0 for correct, 1 for wrong/API error, or 2 when rate-limited.
 
-The 2024-compatible wrapper remains available:
-
-```sh
-uv run python legacy/day_setup.py
-```
-
-It downloads today's unlocked input and creates missing test/solution starter files through the same downloader.
-
 Solution starters read the selected input with:
 
 ```python
@@ -87,6 +78,8 @@ The `.vscode/` configuration recommends the Python and debugpy extensions, enabl
 - **AoC: run day/part**
 - **AoC: run day/part on test input**
 - **AoC: submit answer**
+
+Each task invokes `uv run --project ${workspaceFolder}`, so tasks and their shortcuts use the project environment and locked dependencies.
 
 Use the Run and Debug panel for **Debug current solution file** or **Debug today part 1/part 2**. Debugging today requires that the event day is currently unlocked and its solution file exists.
 
@@ -107,7 +100,6 @@ The suggested `Ctrl+Alt` shortcuts are in `.vscode/keybindings.suggested.json`. 
 aoc.py                  CLI entry point
 aoclib/                 Calendar, HTTP, configuration, runner, and templates
 dayNN/                  Created on demand; personal input is ignored by Git
-legacy/day_setup.py     Backward-compatible setup wrapper
 tests/                  Network-free pytest suite
 pyproject.toml          Project and dependency configuration
 uv.lock                 Resolved dependency versions
