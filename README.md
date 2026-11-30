@@ -82,6 +82,7 @@ The `.vscode/` configuration recommends the Python and debugpy extensions, enabl
 Each task invokes `uv run --project ${workspaceFolder}`, so tasks and their shortcuts use the project environment and locked dependencies.
 
 Use the Run and Debug panel for **Debug current solution file** or **Debug today part 1/part 2**. Debugging today requires that the event day is currently unlocked and its solution file exists.
+The Python extension's **Run Python File in Terminal** command runs from the solution file's directory, so relative paths such as `input.txt` resolve inside `dayNN/`.
 
 Suggested shortcuts are in `.vscode/keybindings.suggested.json`:
 
