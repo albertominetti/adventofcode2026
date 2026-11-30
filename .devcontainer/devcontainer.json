@@ -9,6 +9,6 @@
       ]
     }
   },
-  "postCreateCommand": "python -m pip install -r requirements.txt -r requirements-dev.txt",
+  "postCreateCommand": "curl -LsSf https://astral.sh/uv/install.sh | sh && /home/vscode/.local/bin/uv sync",
   "remoteUser": "vscode"
 }

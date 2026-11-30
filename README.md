@@ -7,7 +7,7 @@ Advent of Code 2026 has 12 puzzles, released December 1–12. New puzzles unlock
 ## Requirements
 
 - Python 3.14
-- `pip`
+- [`uv`](https://docs.astral.sh/uv/)
 - A browser account at [adventofcode.com](https://adventofcode.com) for downloading inputs and submitting answers
 - VS Code is optional
 
@@ -32,31 +32,30 @@ The session value is never printed by the tools. `.env` and `cookies.txt` are ig
 From the repository root:
 
 ```sh
-python3.14 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt -r requirements-dev.txt
+uv sync
 cp .env.example .env
 . .venv/bin/activate
 ```
 
-Add your real session value to `.env`. If your platform uses a different virtualenv executable path, adjust the VS Code interpreter setting accordingly.
+`uv sync` creates `.venv`, installs the runtime dependencies from `pyproject.toml`, and includes the `dev` dependency group by default. `uv.lock` pins the resolved versions. Add your real session value to `.env`. If your platform uses a different virtualenv executable path, adjust the VS Code interpreter setting accordingly.
 
 ## Setup with the devcontainer
 
-Open this folder in VS Code and choose **Reopen in Container**. The container uses `mcr.microsoft.com/devcontainers/python:2-3.14-bookworm` and installs both requirements files on creation. Create `.env` locally inside the workspace and provide the session value there; it is ignored by Git and must never be committed. The devcontainer does not create or copy credentials.
+Open this folder in VS Code and choose **Reopen in Container**. The container uses `mcr.microsoft.com/devcontainers/python:2-3.14-bookworm`; its post-create step installs `uv` and runs `uv sync` to create `.venv` and install the project and development dependencies. Create `.env` locally inside the workspace and provide the session value there; it is ignored by Git and must never be committed. The devcontainer does not create or copy credentials.
 
 ## Commands
 
 Run commands from the project root:
 
 ```sh
-python aoc.py day
-python aoc.py download
-python aoc.py download --day 3
-python aoc.py download --day 3 --year 2025
-python aoc.py download --day 3 --force
-python aoc.py run 3 1
-python aoc.py run 3 2 --test
-python aoc.py submit 3 1 12345
+uv run python aoc.py day
+uv run python aoc.py download
+uv run python aoc.py download --day 3
+uv run python aoc.py download --day 3 --year 2025
+uv run python aoc.py download --day 3 --force
+uv run python aoc.py run 3 1
+uv run python aoc.py run 3 2 --test
+uv run python aoc.py submit 3 1 12345
 ```
 
 - `day` reports the current US/Eastern event year/day, remaining event days, and whether the corresponding `dayNN/input.txt` exists. Before December it reports the countdown to day 1; outside the active event it shows the nearest relevant day folder.
@@ -67,7 +66,7 @@ python aoc.py submit 3 1 12345
 The 2024-compatible wrapper remains available:
 
 ```sh
-python legacy/day_setup.py
+uv run python legacy/day_setup.py
 ```
 
 It downloads today's unlocked input and creates missing test/solution starter files through the same downloader.
@@ -108,6 +107,8 @@ aoclib/                 Calendar, HTTP, configuration, runner, and templates
 dayNN/                  Created on demand; personal input is ignored by Git
 legacy/day_setup.py     Backward-compatible setup wrapper
 tests/                  Network-free pytest suite
+pyproject.toml          Project and dependency configuration
+uv.lock                 Resolved dependency versions
 .vscode/                Tasks, debugger, settings, extensions, shortcuts
 .devcontainer/          Python 3.14 development container
 ```
@@ -119,7 +120,7 @@ No future `dayNN/` folders are pre-created. `input_test.txt` and solution files 
 Install development dependencies and run the network-free suite:
 
 ```sh
-.venv/bin/python -m pytest -q
+uv run python -m pytest -q
 ```
 
 HTTP responses are mocked in tests. Tests cover timezone/day resolution, session precedence, download success and HTTP failures, overwrite protection, and answer response parsing.
