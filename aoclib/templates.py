@@ -17,16 +17,20 @@ def solution_template(day: int, part: int) -> str:
         "from pathlib import Path\n"
         "\n"
         "\n"
-        "def main() -> None:\n"
-        '    input_path = Path(os.environ.get("AOC_INPUT", "input.txt"))\n'
-        '    lines = input_path.read_text(encoding="utf-8").splitlines()\n'
+        "def solve(input_text: str) -> str:\n"
+        "    lines = input_text.splitlines()\n"
         "    # TODO: Solve Advent of Code 2026, day "
         f"{day}, part {part}.\n"
-        "    print(len(lines))\n"
+        "    return str(len(lines))\n"
+        "\n"
+        "\n"
+        "def main() -> str:\n"
+        '    input_path = Path(os.environ.get("AOC_INPUT", "input_test.txt"))\n'
+        '    return solve(input_path.read_text(encoding="utf-8"))\n'
         "\n"
         "\n"
         'if __name__ == "__main__":\n'
-        "    main()\n"
+        "    print(main())\n"
     )
 
 
@@ -36,9 +40,7 @@ def ensure_day_files(root: Path, day: int) -> list[Path]:
     folder = root / f"day{day:02d}"
     folder.mkdir(parents=True, exist_ok=True)
     paths = [folder / "input_test.txt"]
-    paths.extend(
-        folder / f"main{day:02d}p{part}.py" for part in (1, 2)
-    )
+    paths.extend(folder / f"main{day:02d}p{part}.py" for part in (1, 2))
     for path in paths:
         if path.exists():
             continue

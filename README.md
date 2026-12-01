@@ -54,19 +54,34 @@ uv run python aoc.py download --day 3 --year 2025
 uv run python aoc.py download --day 3 --force
 uv run python aoc.py run 3 1
 uv run python aoc.py run 3 2 --test
+uv run python aoc.py run --file day01/main01p1.py
 uv run python aoc.py submit 3 1 12345
+uv run python aoc.py submit 3 1 --run
+uv run python aoc.py submit --file day01/main01p2.py --run
 ```
 
 - `day` reports the current US/Eastern event year/day, remaining event days, and whether the corresponding `dayNN/input.txt` exists. Before December it reports the countdown to day 1; outside the active event it shows the nearest relevant day folder.
-- `download` downloads the currently unlocked day's personal input. Use `--day` for a specific day; `--year` defaults to the current US/Eastern year. It creates the day folder, an empty `input_test.txt`, and only missing solution stubs. A non-empty input is preserved unless `--force` is specified.
-- `run DAY PART` runs `dayNN/mainNNpN.py` with the day folder as its working directory. `--test` sets `AOC_INPUT=input_test.txt`; otherwise it is `input.txt`. Output is streamed and elapsed wall-clock time is printed. Running a solution never submits an answer.
-- `submit DAY PART ANSWER` explicitly submits exactly the provided answer. It reports the response category and exits with status 0 for correct, 1 for wrong/API error, or 2 when rate-limited.
+- `download` downloads the currently unlocked day's personal input (`dayNN/input.txt`). Use `--day` for a specific day; `--year` defaults to the current US/Eastern year. It creates the day folder, an empty `input_test.txt` placeholder for the puzzle examples, and only missing solution stubs. A non-empty input is preserved unless `--force` is specified.
+- `run DAY PART` runs the solution's `solve()` on the official `dayNN/input.txt`, prints the returned string, and reports elapsed wall-clock time. `--test` uses `input_test.txt` instead. `--file PATH` infers `DAY` and `PART` from a `dayNN/mainNNpP.py` path, so you can pass the current editor file. Running a solution never submits an answer.
+- `submit DAY PART ANSWER` explicitly submits exactly the provided answer. `submit DAY PART --run` (or `submit --file PATH --run`) first computes the answer by running the solution on the official `input.txt`, then submits that returned string. If AoC replies with its ambiguous “right level” message for part 2, the tool fetches the day page to distinguish “part 1 not solved yet” from “part 2 already completed”. It reports the response category and exits with status 0 for correct, 1 for wrong/API error, or 2 when rate-limited.
 
-Solution starters read the selected input with:
+Solutions expose a pure `solve(input_text) -> str` plus a `main()` that reads the selected input:
 
 ```python
-input_path = Path(os.environ.get("AOC_INPUT", "input.txt"))
+def solve(input_text: str) -> str:
+    ...
+
+
+def main() -> str:
+    input_path = Path(os.environ.get("AOC_INPUT", "input_test.txt"))
+    return solve(input_path.read_text(encoding="utf-8"))
+
+
+if __name__ == "__main__":
+    print(main())
 ```
+
+Running a solution file directly (for example **Run Python File in Terminal** or debugpy) uses `input_test.txt` by default, so experiments never touch the official input. `download` creates that file empty; fill it with the examples from the puzzle page. The `run` and `submit --run` commands set `AOC_INPUT=input.txt` and therefore use the official puzzle input.
 
 ## VS Code
 
@@ -75,9 +90,13 @@ The `.vscode/` configuration recommends the Python and debugpy extensions, enabl
 - **AoC: download today** (also the default build task)
 - **AoC: download specific day**
 - **AoC: run current file**
+- **AoC: run current file on input.txt** (infers day/part from the active file)
 - **AoC: run day/part**
 - **AoC: run day/part on test input**
 - **AoC: submit answer**
+- **AoC: submit current file** (infers day/part from the active file, runs on the official input, then submits)
+- **AoC: submit part 1** (runs the solution on the official input, then submits)
+- **AoC: submit part 2** (runs the solution on the official input, then submits)
 
 Each task invokes `uv run --project ${workspaceFolder}`, so tasks and their shortcuts use the project environment and locked dependencies.
 
@@ -89,7 +108,10 @@ Suggested shortcuts are in `.vscode/keybindings.suggested.json`:
 - `Ctrl+Alt+D`: download today
 - `Ctrl+Alt+1`: run part 1 (prompts for day)
 - `Ctrl+Alt+2`: run part 2 (prompts for day)
-- `Ctrl+Alt+S`: submit an answer
+- `Ctrl+Alt+S`: submit the current solution file (runs on the official input)
+- `Ctrl+Alt+R`: run the current solution file on the official input
+- `Ctrl+Alt+Shift+1`: run and submit part 1
+- `Ctrl+Alt+Shift+2`: run and submit part 2
 
 VS Code does not load keybindings directly from `.vscode/`, and `tasks.json` cannot define custom keyboard shortcuts. The default build task, **AoC: download today**, can be run with **Ctrl+Shift+B**. Run the other project tasks from **Terminal: Run Task**.
 

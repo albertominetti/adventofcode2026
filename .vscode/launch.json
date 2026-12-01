@@ -8,7 +8,7 @@
       "program": "${file}",
       "cwd": "${fileDirname}",
       "console": "integratedTerminal",
-      "env": { "AOC_INPUT": "input.txt" }
+      "env": { "AOC_INPUT": "input_test.txt" }
     },
     {
       "name": "Debug today part 1",

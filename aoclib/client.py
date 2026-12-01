@@ -70,6 +70,22 @@ def fetch_input(year: int, day: int, session: str) -> bytes:
     return result.body
 
 
+def fetch_day_page(year: int, day: int, session: str) -> str:
+    """Fetch the personalized day page used to check completed parts."""
+    result = _request("GET", f"{BASE_URL}/{year}/day/{day}", session)
+    if result.status_code != 200:
+        if result.status_code in (401, 403):
+            hint = " Check that your session cookie is valid and logged in."
+        elif result.status_code == 404:
+            hint = " This puzzle may not be unlocked yet; check the event date."
+        else:
+            hint = ""
+        raise AoCClientError(
+            f"Day page fetch failed with HTTP {result.status_code}.{hint}"
+        )
+    return result.body.decode("utf-8", errors="replace")
+
+
 def post_answer(year: int, day: int, part: int, answer: str, session: str) -> str:
     """Submit one answer and return the response HTML."""
     result = _request(

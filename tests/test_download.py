@@ -66,5 +66,6 @@ def test_force_replaces_existing_input_and_preserves_existing_stubs(
 def test_template_starter_uses_environment_input(tmp_path: Path) -> None:
     ensure_day_files(tmp_path, 3)
     source = (tmp_path / "day03/main03p1.py").read_text(encoding="utf-8")
-    assert 'os.environ.get("AOC_INPUT", "input.txt")' in source
+    assert 'os.environ.get("AOC_INPUT", "input_test.txt")' in source
+    assert "def solve(input_text: str) -> str:" in source
     assert "TODO" in source

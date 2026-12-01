@@ -27,6 +27,14 @@
       "problemMatcher": []
     },
     {
+      "label": "AoC: run current file on input.txt",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "--project", "${workspaceFolder}", "python", "aoc.py", "run", "--file", "${file}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
       "label": "AoC: run day/part",
       "type": "process",
       "command": "uv",
@@ -63,6 +71,30 @@
       "type": "process",
       "command": "uv",
       "args": ["run", "--project", "${workspaceFolder}", "python", "aoc.py", "submit", "${input:day}", "${input:part}", "${input:answer}"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AoC: submit current file",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "--project", "${workspaceFolder}", "python", "aoc.py", "submit", "--file", "${file}", "--run"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AoC: submit part 1",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "--project", "${workspaceFolder}", "python", "aoc.py", "submit", "${input:day}", "1", "--run"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "AoC: submit part 2",
+      "type": "process",
+      "command": "uv",
+      "args": ["run", "--project", "${workspaceFolder}", "python", "aoc.py", "submit", "${input:day}", "2", "--run"],
       "options": { "cwd": "${workspaceFolder}" },
       "problemMatcher": []
     }

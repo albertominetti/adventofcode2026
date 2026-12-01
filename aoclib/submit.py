@@ -64,6 +64,45 @@ def _plain_text(html: str) -> str:
     return re.sub(r"\s+", " ", " ".join(parser.parts)).strip()
 
 
+@dataclass(frozen=True)
+class DayProgress:
+    """Which parts of a day the account has already solved."""
+
+    part1_complete: bool
+    part2_complete: bool
+
+
+def parse_day_progress(html: str) -> DayProgress:
+    """Detect solved parts from a personalized day page."""
+    text = _plain_text(html).casefold()
+    if "both parts of this puzzle are complete" in text:
+        return DayProgress(True, True)
+    if "the first half of this puzzle is complete" in text:
+        return DayProgress(True, False)
+    solved_answers = text.count("your puzzle answer was")
+    return DayProgress(solved_answers >= 1, solved_answers >= 2)
+
+
+def resolve_wrong_level(part: int, progress: DayProgress) -> SubmissionResult | None:
+    """Clarify an ambiguous 'right level' response using the day page."""
+    if part != 2:
+        return None
+    if progress.part2_complete:
+        return SubmissionResult(
+            Outcome.ALREADY_COMPLETED,
+            "Part 2 is already completed. Nothing was submitted again.",
+        )
+    if not progress.part1_complete:
+        return SubmissionResult(
+            Outcome.WRONG_LEVEL,
+            "Wrong level: part 1 is not complete yet, so part 2 cannot be submitted.",
+        )
+    return SubmissionResult(
+        Outcome.UNKNOWN,
+        "Part 1 is complete but the server rejected part 2; check the puzzle page.",
+    )
+
+
 def parse_submission_response(html: str, part: int) -> SubmissionResult:
     """Classify an AoC response page and produce a readable explanation."""
     text = _plain_text(html)
